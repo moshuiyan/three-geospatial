@@ -1,7 +1,7 @@
 {
   "name": "@takram/three-geospatial",
   "version": "0.8.0",
-  "description": "Provides fundamental functions for rendering GIS data in Three.js and R3F",
+  "description": "Provides fundamental functions for rendering GIS data in Three.js with optional R3F helpers",
   "keywords": [
     "three",
     "three.js",
@@ -61,6 +61,14 @@
     "@react-three/fiber": ">=9.0.4",
     "react": ">=19.0",
     "three": ">=0.170.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"
