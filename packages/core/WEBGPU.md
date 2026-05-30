@@ -14,10 +14,10 @@ pnpm add @takram/three-geospatial
 yarn add @takram/three-geospatial
 ```
 
-Peer dependencies include `three`, as well as `@react-three/fiber` when using R3F.
+Peer dependencies include `three`. React and `@react-three/fiber` are optional and are only needed when using R3F-specific imports.
 
 ```
-three @react-three/fiber
+three
 ```
 
 Please note the peer dependencies differ from the required versions to maintain compatibility with the WebGL codebase. When using `@takram/three-geospatial/webgpu`, apply the following rules.
