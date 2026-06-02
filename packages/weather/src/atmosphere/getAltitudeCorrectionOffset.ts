@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 
-import type { Ellipsoid } from '@takram/three-geospatial'
+import type { Ellipsoid } from '../vendor'
 
 const vectorScratch = /*#__PURE__*/ new Vector3()
 

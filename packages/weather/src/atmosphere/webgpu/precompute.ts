@@ -79,7 +79,7 @@ import {
 } from 'three/tsl'
 import type { Texture3DNode, TextureNode } from 'three/webgpu'
 
-import { FnLayout, FnVar, type Node } from '@takram/three-geospatial/webgpu'
+import { FnLayout, FnVar, type Node } from '../../vendor/webgpu'
 
 import {
   atmosphereParametersStruct,

@@ -18,7 +18,7 @@ import {
 } from 'three/tsl'
 import { TempNode, type NodeBuilder, type TextureNode } from 'three/webgpu'
 
-import { FnLayout, type Node } from '@takram/three-geospatial/webgpu'
+import { FnLayout, type Node } from '../../vendor/webgpu'
 
 import { getAtmosphereContext } from './AtmosphereContext'
 import {

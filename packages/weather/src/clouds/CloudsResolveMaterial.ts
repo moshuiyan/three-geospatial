@@ -12,8 +12,8 @@ import {
   type WebGLRenderer
 } from 'three'
 
-import { define, resolveIncludes, unrollLoops } from '@takram/three-geospatial'
-import { turbo } from '@takram/three-geospatial/shaders'
+import { define, resolveIncludes, unrollLoops } from '../vendor'
+import { turbo } from '../vendor/shaders'
 
 import { bayerOffsets } from './bayer'
 

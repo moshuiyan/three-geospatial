@@ -1,6 +1,6 @@
 import { Vector2, Vector3 } from 'three'
 
-import { radians } from '@takram/three-geospatial'
+import { radians } from '../../vendor'
 
 export class DensityProfileLayer {
   width: number

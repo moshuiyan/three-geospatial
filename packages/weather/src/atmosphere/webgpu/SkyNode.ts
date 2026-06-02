@@ -8,7 +8,7 @@ import {
   inverseProjectionMatrix,
   inverseViewMatrix,
   type Node
-} from '@takram/three-geospatial/webgpu'
+} from '../../vendor/webgpu'
 
 import { getAtmosphereContext } from './AtmosphereContext'
 import { MoonNode } from './MoonNode'

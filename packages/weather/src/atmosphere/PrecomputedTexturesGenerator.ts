@@ -30,7 +30,7 @@ import {
   isFloatLinearSupported,
   resolveIncludes,
   type AnyFloatType
-} from '@takram/three-geospatial'
+} from '../vendor'
 
 import { AtmosphereParameters } from './AtmosphereParameters'
 import {

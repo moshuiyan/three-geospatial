@@ -15,7 +15,7 @@ import {
   type WebGLRenderer
 } from 'three'
 
-import { define, Ellipsoid } from '@takram/three-geospatial'
+import { define, Ellipsoid } from '../vendor'
 
 import {
   AtmosphereParameters,

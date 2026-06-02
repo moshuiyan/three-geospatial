@@ -10,7 +10,7 @@ import {
   defineInt,
   resolveIncludes,
   unrollLoops
-} from '@takram/three-geospatial'
+} from '../vendor'
 
 import { defaults } from './qualityPresets'
 

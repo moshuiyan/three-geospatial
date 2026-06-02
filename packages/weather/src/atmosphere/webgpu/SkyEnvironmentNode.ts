@@ -15,8 +15,8 @@ import {
   type NodeFrame
 } from 'three/webgpu'
 
-import { QuadGeometry, radians } from '@takram/three-geospatial'
-import { OnBeforeFrameUpdate } from '@takram/three-geospatial/webgpu'
+import { QuadGeometry, radians } from '../../vendor'
+import { OnBeforeFrameUpdate } from '../../vendor/webgpu'
 
 import { getAtmosphereContext } from './AtmosphereContext'
 import { sky, type SkyNode } from './SkyNode'

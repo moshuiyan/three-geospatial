@@ -27,7 +27,7 @@ import {
   common,
   definitions,
   runtime
-} from '@takram/three-atmosphere/shaders/bruneton'
+} from '../atmosphere/shaders/bruneton'
 import {
   define,
   defineExpression,
@@ -37,7 +37,7 @@ import {
   reinterpretType,
   resolveIncludes,
   unrollLoops
-} from '@takram/three-geospatial'
+} from '../vendor'
 import {
   cascadedShadowMaps,
   depth,
@@ -47,7 +47,7 @@ import {
   raySphereIntersection,
   turbo,
   vogelDisk
-} from '@takram/three-geospatial/shaders'
+} from '../vendor/shaders'
 
 import { bayerOffsets } from './bayer'
 import { defaults } from './qualityPresets'

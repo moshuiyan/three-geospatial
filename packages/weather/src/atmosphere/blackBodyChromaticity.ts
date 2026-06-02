@@ -1,6 +1,6 @@
 import { Color, Vector3 } from 'three'
 
-import { clamp, saturate } from '@takram/three-geospatial'
+import { clamp, saturate } from '../vendor'
 
 import { XYZ_TO_SRGB } from './constants'
 

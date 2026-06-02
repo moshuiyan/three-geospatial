@@ -32,7 +32,7 @@ import {
   type Ellipsoid,
   type PropertyShorthand,
   type UniformShorthand
-} from '@takram/three-geospatial'
+} from '../vendor'
 
 import { CascadedShadowMaps } from './CascadedShadowMaps'
 import { CloudLayers } from './CloudLayers'

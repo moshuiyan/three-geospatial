@@ -12,7 +12,7 @@ import {
   type WebGLRenderer
 } from 'three'
 
-import { define, resolveIncludes } from '@takram/three-geospatial'
+import { define, resolveIncludes } from '../vendor'
 
 import {
   AtmosphereMaterialBase,

@@ -14,12 +14,12 @@ import invariant from 'tiny-invariant'
 import {
   isFloatLinearSupported,
   type AnyFloatType
-} from '@takram/three-geospatial'
+} from '../../vendor'
 import {
   isWebGPU,
   outputTexture,
   outputTexture3D
-} from '@takram/three-geospatial/webgpu'
+} from '../../vendor/webgpu'
 
 import { requestIdleCallback } from '../helpers/requestIdleCallback'
 import type {

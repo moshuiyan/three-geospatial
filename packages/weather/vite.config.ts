@@ -67,7 +67,6 @@ export default defineConfig({
             .replace('../../../../packages/weather/src', '../src')
       })),
       external: [
-        /^@takram\//,
         /^three\/?/,
         'postprocessing',
         'astronomy-engine',

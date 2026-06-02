@@ -4,7 +4,10 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "clean": "pnpm exec rimraf --glob dist tmp **/node_modules/.cache"
+    "clean": "pnpm exec rimraf --glob dist tmp **/node_modules/.cache",
+    "storybook": "pnpm nx storybook  --port 6006",
+    "weather:dev": "vite packages/weather/demo/ --config packages/weather/demo/vite.demo.config.ts",
+    "weather:build": "vite build packages/weather/demo/ --config packages/weather/demo/vite.demo.config.ts"
   },
   "dependencies": {
     "@petamoriken/float16": "^3.9.3",

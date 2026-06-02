@@ -74,7 +74,7 @@ import {
   vec4
 } from 'three/tsl'
 
-import { FnLayout, FnVar, type Node } from '@takram/three-geospatial/webgpu'
+import { FnLayout, FnVar, type Node } from '../../vendor/webgpu'
 
 import { getAtmosphereContext } from './AtmosphereContext'
 import {

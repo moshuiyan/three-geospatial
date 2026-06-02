@@ -12,7 +12,7 @@ import {
 } from 'astronomy-engine'
 import { Matrix4, Quaternion, Vector3 } from 'three'
 
-import { radians } from '@takram/three-geospatial'
+import { radians } from '../vendor'
 
 const METER_TO_AU = 0.001 / KM_PER_AU
 

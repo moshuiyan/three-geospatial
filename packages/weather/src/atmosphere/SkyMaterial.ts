@@ -13,8 +13,8 @@ import {
   type WebGLRenderer
 } from 'three'
 
-import { define, resolveIncludes } from '@takram/three-geospatial'
-import { raySphereIntersection } from '@takram/three-geospatial/shaders'
+import { define, resolveIncludes } from '../vendor'
+import { raySphereIntersection } from '../vendor/shaders'
 
 import {
   AtmosphereMaterialBase,

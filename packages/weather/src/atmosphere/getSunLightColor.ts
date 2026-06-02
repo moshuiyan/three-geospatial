@@ -1,6 +1,6 @@
 import { Color, Vector2, Vector3, type Texture } from 'three'
 
-import { Ellipsoid } from '@takram/three-geospatial'
+import { Ellipsoid } from '../vendor'
 
 import { AtmosphereParameters } from './AtmosphereParameters'
 import {

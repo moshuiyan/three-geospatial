@@ -12,7 +12,7 @@ import {
   isTypedArray,
   reinterpretType,
   type TypedArray
-} from '@takram/three-geospatial'
+} from '../../vendor'
 
 const vectorScratch1 = /*#__PURE__*/ new Vector3()
 const vectorScratch2 = /*#__PURE__*/ new Vector3()

@@ -1,6 +1,6 @@
 import { Color, Uniform, Vector3 } from 'three'
 
-import { radians } from '@takram/three-geospatial'
+import { radians } from '../vendor'
 
 import { METER_TO_LENGTH_UNIT } from './constants'
 

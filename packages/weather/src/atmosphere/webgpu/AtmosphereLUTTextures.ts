@@ -2,7 +2,7 @@ import { Vector3, type Texture } from 'three'
 import { uniform } from 'three/tsl'
 import type { Renderer } from 'three/webgpu'
 
-import type { AnyFloatType } from '@takram/three-geospatial'
+import type { AnyFloatType } from '../../vendor'
 
 import { AtmosphereContextBase } from './AtmosphereContextBase'
 import type {

@@ -22,7 +22,7 @@ import {
   rayEllipsoidIntersection,
   screenToPositionView,
   type Node
-} from '@takram/three-geospatial/webgpu'
+} from '../../vendor/webgpu'
 
 import { getAtmosphereContext } from './AtmosphereContext'
 import { getIndirectLuminanceToPoint, getSplitIlluminance } from './runtime'

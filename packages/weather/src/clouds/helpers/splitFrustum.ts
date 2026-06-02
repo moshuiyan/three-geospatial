@@ -1,4 +1,4 @@
-import { lerp } from '@takram/three-geospatial'
+import { lerp } from '../../vendor'
 
 export type FrustumSplitFunction = (
   length: number,

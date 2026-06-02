@@ -1,5 +1,5 @@
-import { resolveIncludes } from '@takram/three-geospatial'
-import { math } from '@takram/three-geospatial/shaders'
+import { resolveIncludes } from '../vendor'
+import { math } from '../vendor/shaders'
 
 import { CLOUD_SHAPE_TEXTURE_SIZE } from './constants'
 import { Procedural3DTextureBase } from './Procedural3DTexture'

@@ -21,7 +21,7 @@ import {
   parseFloat16Array,
   reinterpretType,
   type AnyFloatType
-} from '@takram/three-geospatial'
+} from '../vendor'
 
 import {
   IRRADIANCE_TEXTURE_HEIGHT,

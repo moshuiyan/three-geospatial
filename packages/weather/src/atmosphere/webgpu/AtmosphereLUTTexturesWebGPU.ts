@@ -34,8 +34,8 @@ import {
 } from 'three/webgpu'
 import invariant from 'tiny-invariant'
 
-import { reinterpretType, type AnyFloatType } from '@takram/three-geospatial'
-import { storageTexture3D } from '@takram/three-geospatial/webgpu'
+import { reinterpretType, type AnyFloatType } from '../../vendor'
+import { storageTexture3D } from '../../vendor/webgpu'
 
 import type {
   AtmosphereLUTTexture3DName,

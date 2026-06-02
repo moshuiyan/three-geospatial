@@ -13,8 +13,8 @@ import {
   defineInt,
   resolveIncludes,
   unrollLoops
-} from '@takram/three-geospatial'
-import { math, raySphereIntersection } from '@takram/three-geospatial/shaders'
+} from '../vendor'
+import { math, raySphereIntersection } from '../vendor/shaders'
 
 import { defaults } from './qualityPresets'
 import type {

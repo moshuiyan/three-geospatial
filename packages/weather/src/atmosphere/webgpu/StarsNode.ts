@@ -30,12 +30,12 @@ import {
 } from 'three/webgpu'
 import invariant from 'tiny-invariant'
 
-import { ArrayBufferLoader } from '@takram/three-geospatial'
+import { ArrayBufferLoader } from '../../vendor'
 import {
   cameraFar,
   cameraNear,
   outputTexture
-} from '@takram/three-geospatial/webgpu'
+} from '../../vendor/webgpu'
 
 import { DEFAULT_STARS_DATA_URL } from '../constants'
 import { getAtmosphereContext } from './AtmosphereContext'

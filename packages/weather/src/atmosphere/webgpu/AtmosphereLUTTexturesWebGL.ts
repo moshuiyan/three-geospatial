@@ -33,8 +33,8 @@ import {
 } from 'three/webgpu'
 import invariant from 'tiny-invariant'
 
-import type { AnyFloatType } from '@takram/three-geospatial'
-import type { Node } from '@takram/three-geospatial/webgpu'
+import type { AnyFloatType } from '../../vendor'
+import type { Node } from '../../vendor/webgpu'
 
 import type {
   AtmosphereLUTTexture3DName,

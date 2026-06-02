@@ -2,7 +2,7 @@ import { Vector3, type Camera } from 'three'
 import { uniform } from 'three/tsl'
 import type { NodeBuilder } from 'three/webgpu'
 
-import { Ellipsoid, Geodetic } from '@takram/three-geospatial'
+import { Ellipsoid, Geodetic } from '../../vendor'
 
 import { getAltitudeCorrectionOffset } from '../getAltitudeCorrectionOffset'
 import { AtmosphereContextBase } from './AtmosphereContextBase'

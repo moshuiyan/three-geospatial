@@ -21,7 +21,7 @@ import {
   saturate,
   unrollLoops,
   type UniformMap
-} from '@takram/three-geospatial'
+} from '../vendor'
 import {
   cascadedShadowMaps,
   depth,
@@ -31,7 +31,7 @@ import {
   raySphereIntersection,
   transform,
   vogelDisk
-} from '@takram/three-geospatial/shaders'
+} from '../vendor/shaders'
 
 import {
   AtmosphereParameters,

@@ -27,8 +27,8 @@ import {
   type WebGLRenderer
 } from 'three'
 
-import { resolveIncludes } from '@takram/three-geospatial'
-import { depth } from '@takram/three-geospatial/shaders'
+import { resolveIncludes } from '../vendor'
+import { depth } from '../vendor/shaders'
 
 import fragmentShader from './shaders/lightingMask.frag?raw'
 
