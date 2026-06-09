@@ -3,6 +3,7 @@
 # compiled output
 dist
 demo-dist
+build
 tmp
 /out-tsc
 
