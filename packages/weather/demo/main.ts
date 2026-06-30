@@ -25,6 +25,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 import { Ellipsoid, Geodetic, radians } from '../src/vendor'
 import { math } from '../src/vendor/shaders'
+import { saveCanvasAsImg } from './utils'
 import { WeatherSystem } from './WeatherSystem'
 
 // ---------------------------------------------------------------------------
@@ -154,6 +155,13 @@ document.body.appendChild(gui.domElement)
 
 weather.log = true
 weather.initGui(gui, setStatus)
+const guiConfig = {
+  needShot: false,
+  shot() {
+    guiConfig.needShot = true
+  }
+}
+gui.add(guiConfig, 'shot')
 
 // ---- Init (precompute LUTs) ----
 weather.init(setStatus).catch(err => {
@@ -170,6 +178,10 @@ renderer.setAnimationLoop(() => {
   weather.update(timestamp)
   controls.update()
   weather.render()
+  if (guiConfig.needShot) {
+    saveCanvasAsImg(renderer.domElement, 'volume clouds' + Date.now())
+    guiConfig.needShot = false
+  }
 })
 
 // ---------------------------------------------------------------------------
