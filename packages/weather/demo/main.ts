@@ -7,10 +7,12 @@
 
 import GUI from 'lil-gui'
 import {
+  BoxGeometry,
   Group,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshPhysicalMaterial,
   NoToneMapping,
   PerspectiveCamera,
   PlaneGeometry,
@@ -18,9 +20,11 @@ import {
   TorusKnotGeometry,
   WebGLRenderer
 } from 'three'
+import { MapControls } from 'three/addons/controls/MapControls.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 import { Ellipsoid, Geodetic, radians } from '../src/vendor'
+import { math } from '../src/vendor/shaders'
 import { WeatherSystem } from './WeatherSystem'
 
 // ---------------------------------------------------------------------------
@@ -59,10 +63,12 @@ const camera = new PerspectiveCamera(
 
 // Northern Norway, midnight sun
 const referenceDate = new Date('2000-06-01T10:00:00Z')
-const geodetic = new Geodetic(0, radians(67), 1000)
+const geodetic = new Geodetic(radians(120.01), radians(30.01), 1)
+geodetic.toECEF(camera.position)
+geodetic.set(radians(120.0), radians(30.0), 0)
 const position = geodetic.toECEF()
 const up = Ellipsoid.WGS84.getSurfaceNormal(position)
-camera.position.copy(position)
+
 camera.up.copy(up)
 
 // ---------------------------------------------------------------------------
@@ -80,47 +86,57 @@ scene.add(group)
 
 // Torus knot for lighting reference
 const torusKnot = new Mesh(
-  new TorusKnotGeometry(200, 60, 256, 64),
+  new TorusKnotGeometry(100, 6, 256, 32),
   new MeshBasicMaterial({ color: 0xcccccc })
 )
-group.add(torusKnot)
+
+const cube = new Mesh(
+  new BoxGeometry(100, 100, 100),
+  new MeshPhysicalMaterial({ metalness: 1, roughness: 0.3 })
+)
+// 现在z轴是上方向了
+cube.position.set(100, 50, 100)
+torusKnot.position.set(-50, -200, 100)
+group.add(torusKnot, cube)
 
 // Ground plane for cloud shadow visualization
 const ground = new Mesh(
   new PlaneGeometry(60000, 60000),
   new MeshBasicMaterial({ color: 0xaa8888 })
 )
-ground.position.z = -400
+ground.position.z = 0
 group.add(ground)
 
 // ---------------------------------------------------------------------------
 // Controls
 // ---------------------------------------------------------------------------
-const controls = new OrbitControls(camera, renderer.domElement)
+const controls = new MapControls(camera, renderer.domElement)
 controls.listenToKeyEvents(window)
 controls.enableDamping = true
-controls.screenSpacePanning = false
-controls.minDistance = 1e3
+controls.minDistance = 10
 controls.target.copy(position)
+controls.maxPolarAngle = Math.PI * 0.4
 
 // ---------------------------------------------------------------------------
 // WeatherSystem
 // ---------------------------------------------------------------------------
 const weather = new WeatherSystem(camera, renderer, scene, {
   clouds: {
-    coverage: 0.4,
-    qualityPreset: 'high',
+    coverage: 0.31,
+    qualityPreset: 'ultra',
     animate: true
   },
   rendering: {
     lightShafts: true,
-    shapeDetail: false
+    shapeDetail: false,
+    resolutionScale: 1
   },
   shadow: {
-    maxFar: 100_000
+    maxFar: 100_000,
+    mapSize: 1024
   },
   wind: {
-    windX: 0,
+    windX: 0.002,
     windY: 0,
     offsetX: 0,
     offsetY: 0
@@ -136,6 +152,7 @@ gui.domElement.style.top = '0'
 gui.domElement.style.right = '1px'
 document.body.appendChild(gui.domElement)
 
+weather.log = true
 weather.initGui(gui, setStatus)
 
 // ---- Init (precompute LUTs) ----

@@ -33,7 +33,6 @@ import {
   type PropertyShorthand,
   type UniformShorthand
 } from '../vendor'
-
 import { CascadedShadowMaps } from './CascadedShadowMaps'
 import { CloudLayers } from './CloudLayers'
 import type { CloudsMaterial, CloudsMaterialUniforms } from './CloudsMaterial'
@@ -157,6 +156,7 @@ export interface CloudsEffectOptions {
   height?: number
   resolutionX?: number
   resolutionY?: number
+  mapSize?: number
 }
 
 export const cloudsPassOptionsDefaults = {
@@ -504,6 +504,11 @@ export class CloudsEffect extends Effect {
 
   @define('SKIP_RENDERING')
   skipRendering = true
+  quality = ''
+
+  get qualityPreset(): string {
+    return this.quality
+  }
 
   // eslint-disable-next-line accessor-pairs
   set qualityPreset(value: QualityPreset) {
@@ -511,6 +516,7 @@ export class CloudsEffect extends Effect {
     Object.assign(this, props)
     Object.assign(this.clouds, clouds)
     Object.assign(this.shadow, shadow)
+    this.quality = value
   }
 
   // Textures

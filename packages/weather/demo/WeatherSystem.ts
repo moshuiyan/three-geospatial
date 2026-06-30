@@ -132,7 +132,7 @@ export interface ShadowOptions {
   splitMode?: 'practical' | 'uniform' | 'logarithmic'
   /** Blend factor between uniform and logarithmic splits 0–1, default 0.5 */
   splitLambda?: number
-  /** Maximum shadow distance (m), default 100 000 */
+  /** Maximum shadow distance (m), default 100 000 和相机的far保持一致即可 */
   maxFar?: number
 }
 
@@ -329,6 +329,8 @@ export class WeatherSystem {
   private readonly _sunDirection = new Vector3()
   private readonly _moonDirection = new Vector3()
 
+  log = false // 开启日志
+
   constructor(
     private readonly camera: PerspectiveCamera,
     private readonly renderer: WebGLRenderer,
@@ -488,17 +490,28 @@ export class WeatherSystem {
     this.cloudsEffect.localWeatherOffset.set(this._offsetX, this._offsetY)
 
     // Apply texture options (only override if explicitly provided)
-    if (texture.localWeatherRepeat !== undefined) this.setLocalWeatherRepeat(texture.localWeatherRepeat)
-    if (texture.shapeRepeat !== undefined) this.setShapeRepeat(texture.shapeRepeat)
-    if (texture.shapeOffsetX !== undefined) this.setShapeOffsetX(texture.shapeOffsetX)
-    if (texture.shapeOffsetY !== undefined) this.setShapeOffsetY(texture.shapeOffsetY)
-    if (texture.shapeOffsetZ !== undefined) this.setShapeOffsetZ(texture.shapeOffsetZ)
-    if (texture.shapeDetailRepeat !== undefined) this.setShapeDetailRepeat(texture.shapeDetailRepeat)
-    if (texture.shapeDetailOffsetX !== undefined) this.setShapeDetailOffsetX(texture.shapeDetailOffsetX)
-    if (texture.shapeDetailOffsetY !== undefined) this.setShapeDetailOffsetY(texture.shapeDetailOffsetY)
-    if (texture.shapeDetailOffsetZ !== undefined) this.setShapeDetailOffsetZ(texture.shapeDetailOffsetZ)
-    if (texture.turbulenceRepeat !== undefined) this.setTurbulenceRepeat(texture.turbulenceRepeat)
-    if (texture.turbulenceDisplacement !== undefined) this.setTurbulenceDisplacement(texture.turbulenceDisplacement)
+    if (texture.localWeatherRepeat !== undefined)
+      this.setLocalWeatherRepeat(texture.localWeatherRepeat)
+    if (texture.shapeRepeat !== undefined)
+      this.setShapeRepeat(texture.shapeRepeat)
+    if (texture.shapeOffsetX !== undefined)
+      this.setShapeOffsetX(texture.shapeOffsetX)
+    if (texture.shapeOffsetY !== undefined)
+      this.setShapeOffsetY(texture.shapeOffsetY)
+    if (texture.shapeOffsetZ !== undefined)
+      this.setShapeOffsetZ(texture.shapeOffsetZ)
+    if (texture.shapeDetailRepeat !== undefined)
+      this.setShapeDetailRepeat(texture.shapeDetailRepeat)
+    if (texture.shapeDetailOffsetX !== undefined)
+      this.setShapeDetailOffsetX(texture.shapeDetailOffsetX)
+    if (texture.shapeDetailOffsetY !== undefined)
+      this.setShapeDetailOffsetY(texture.shapeDetailOffsetY)
+    if (texture.shapeDetailOffsetZ !== undefined)
+      this.setShapeDetailOffsetZ(texture.shapeDetailOffsetZ)
+    if (texture.turbulenceRepeat !== undefined)
+      this.setTurbulenceRepeat(texture.turbulenceRepeat)
+    if (texture.turbulenceDisplacement !== undefined)
+      this.setTurbulenceDisplacement(texture.turbulenceDisplacement)
   }
 
   // ---------------------------------------------------------------------------
@@ -724,9 +737,18 @@ export class WeatherSystem {
     return this
   }
 
-  setShapeOffsetX(v: number): this { this.cloudsEffect.shapeOffset.x = v; return this }
-  setShapeOffsetY(v: number): this { this.cloudsEffect.shapeOffset.y = v; return this }
-  setShapeOffsetZ(v: number): this { this.cloudsEffect.shapeOffset.z = v; return this }
+  setShapeOffsetX(v: number): this {
+    this.cloudsEffect.shapeOffset.x = v
+    return this
+  }
+  setShapeOffsetY(v: number): this {
+    this.cloudsEffect.shapeOffset.y = v
+    return this
+  }
+  setShapeOffsetZ(v: number): this {
+    this.cloudsEffect.shapeOffset.z = v
+    return this
+  }
 
   /** Set shape detail texture repeat (scalar). */
   setShapeDetailRepeat(v: number): this {
@@ -734,9 +756,18 @@ export class WeatherSystem {
     return this
   }
 
-  setShapeDetailOffsetX(v: number): this { this.cloudsEffect.shapeDetailOffset.x = v; return this }
-  setShapeDetailOffsetY(v: number): this { this.cloudsEffect.shapeDetailOffset.y = v; return this }
-  setShapeDetailOffsetZ(v: number): this { this.cloudsEffect.shapeDetailOffset.z = v; return this }
+  setShapeDetailOffsetX(v: number): this {
+    this.cloudsEffect.shapeDetailOffset.x = v
+    return this
+  }
+  setShapeDetailOffsetY(v: number): this {
+    this.cloudsEffect.shapeDetailOffset.y = v
+    return this
+  }
+  setShapeDetailOffsetZ(v: number): this {
+    this.cloudsEffect.shapeDetailOffset.z = v
+    return this
+  }
 
   /** Set turbulence texture repeat (scalar applied to both axes). */
   setTurbulenceRepeat(v: number): this {
@@ -770,6 +801,9 @@ export class WeatherSystem {
       qualityPreset: this.cloudsEffect.qualityPreset as string,
       coverage: this.cloudsEffect.coverage,
       animate: this._animate
+    }
+    if (this.log) {
+      console.table(cloudsProxy)
     }
     cloudsFolder
       .add(cloudsProxy, 'qualityPreset', ['low', 'medium', 'high', 'ultra'])
@@ -874,11 +908,11 @@ export class WeatherSystem {
 
     const windProxy = { windX: this._windX, windY: this._windY }
     windFolder
-      .add(windProxy, 'windX', -1, 1, 0.001)
+      .add(windProxy, 'windX', -0.1, 0.1, 0.001)
       .name('wind X (m/s)') // 单位待定
       .onChange((v: number) => this.setWindX(v))
     windFolder
-      .add(windProxy, 'windY', -1, 1, 0.001)
+      .add(windProxy, 'windY', -0.1, 0.1, 0.001)
       .name('wind Y (m/s)')
       .onChange((v: number) => this.setWindY(v))
 
@@ -966,10 +1000,9 @@ export class WeatherSystem {
       })
 
     // ── Export ─────────────────────────────────────────────────────────────
-    gui.add(
-      { export: () => this.printParams() },
-      'export'
-    ).name('Export Params to Console')
+    gui
+      .add({ export: () => this.printParams() }, 'export')
+      .name('Export Params to Console')
   }
 
   /**
