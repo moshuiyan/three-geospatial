@@ -1,5 +1,9 @@
-import { Uniform } from 'three';
+import { FloatType, HalfFloatType, Uniform } from 'three';
 export type { Uniform };
-export type UniformMap = Record<string, Uniform>;
-export type AnyFloatType = 1015 | 1016;
+/** Typed Map-like accessor for postprocessing Effect uniforms */
+export type UniformMap<T> = Omit<Map<string, Uniform>, 'get'> & {
+    get: <K extends keyof T>(key: K) => T[K];
+    set: <K extends keyof T>(key: K, value: T[K]) => void;
+};
+export type AnyFloatType = typeof FloatType | typeof HalfFloatType;
 export declare function reinterpretType<T>(value: unknown): asserts value is T;

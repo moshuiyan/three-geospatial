@@ -42,6 +42,7 @@ export interface CloudsEffectOptions {
     height?: number;
     resolutionX?: number;
     resolutionY?: number;
+    mapSize?: number;
 }
 export declare const cloudsPassOptionsDefaults: {
     resolutionScale: number;
@@ -102,6 +103,8 @@ export declare class CloudsEffect extends Effect {
     setSize(baseWidth: number, baseHeight: number): void;
     setDepthTexture(depthTexture: Texture, depthPacking?: DepthPackingStrategies): void;
     skipRendering: boolean;
+    quality: string;
+    get qualityPreset(): string;
     set qualityPreset(value: QualityPreset);
     get localWeatherTexture(): Texture | ProceduralTexture | null;
     set localWeatherTexture(value: Texture | ProceduralTexture | null);

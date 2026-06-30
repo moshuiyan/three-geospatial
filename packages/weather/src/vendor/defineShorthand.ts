@@ -1,4 +1,4 @@
-import { Uniform } from 'three'
+import type { Uniform } from 'three'
 
 // Maps argument of type [T1, K1[], T2, K2[], ...] to:
 // { [K in K1]: T1[K], [K in K2]: T2[K], ... }
@@ -61,5 +61,3 @@ export function defineUniformShorthand<
   return destination as T & UniformShorthand<S, K>
 }
 
-// UniformMap: a typed record of Three.js Uniforms
-export type UniformMap = Record<string, Uniform>

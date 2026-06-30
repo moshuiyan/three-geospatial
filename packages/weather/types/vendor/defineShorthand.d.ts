@@ -13,4 +13,3 @@ export type UniformShorthand<T extends {
 export declare function defineUniformShorthand<T, S extends {
     uniforms: Record<K, Uniform>;
 }, K extends keyof S['uniforms']>(destination: T, source: S, keys: readonly K[]): T & UniformShorthand<S, K>;
-export type UniformMap = Record<string, Uniform>;
