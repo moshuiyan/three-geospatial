@@ -1,0 +1,56 @@
+{
+  "name": "@takram/three-weather",
+  "version": "0.1.0",
+  "description": "Pure Three.js implementation of atmosphere and clouds",
+  "keywords": [
+    "three",
+    "three.js",
+    "geospatial",
+    "atmosphere",
+    "clouds",
+    "weather"
+  ],
+  "license": "MIT",
+  "author": "Shota Matsuda <shota@takram.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./build/index.js",
+      "require": "./build/index.cjs"
+    }
+  },
+  "main": "./build/index.cjs",
+  "module": "./build/index.js",
+  "types": "./types/index.d.ts",
+  "files": [
+    "assets",
+    "build",
+    "src",
+    "types",
+    "package.json",
+    "README.md"
+  ],
+  "dependencies": {
+    "@petamoriken/float16": "^3.9.3",
+    "astronomy-engine": "^2.1.19",
+    "tiny-invariant": "^1.3.3",
+    "url-join": "^5.0.0"
+  },
+  "peerDependencies": {
+    "postprocessing": ">=6.36.7",
+    "three": ">=0.170.0"
+  },
+  "scripts": {
+    "build": " vite build --config vite.build.config.ts",
+    "demo:dev": "vite demo --config demo/vite.demo.config.ts",
+    "demo:build": "vite build demo --config demo/vite.demo.config.ts",
+    "demo:preview": "vite preview demo --config demo/vite.demo.config.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "lil-gui": "^0.21.0"
+  }
+}
